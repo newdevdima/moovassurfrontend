@@ -1,0 +1,134 @@
+/* ==========================================================================
+   Moov Assur — Espace Leads
+   Design tokens
+   Palette: navy/teal ground (confiance, assurance) + amber signal (attention,
+   nouveaux leads) — pensé pour un back-office de courtier, pas un SaaS générique.
+   ========================================================================== */
+:root {
+  --ink-900: #0f2027;
+  --ink-800: #16323b;
+  --ink-700: #234a54;
+  --paper-100: #f4f6f4;
+  --paper-000: #ffffff;
+  --line: #dfe4e0;
+  --line-strong: #c7cec8;
+
+  --accent: #e0a940;     /* amber — nouveaux leads / signal */
+  --accent-ink: #6b4c10;
+  --success: #2f9e6e;    /* converti */
+  --success-bg: #e7f5ee;
+  --warning: #d68a1a;    /* en cours */
+  --warning-bg: #fbf0dc;
+  --danger: #c4483c;     /* perdu */
+  --danger-bg: #fbeae7;
+  --neutral: #5b6b66;    /* nouveau / défaut */
+  --neutral-bg: #eaeeec;
+
+  --font-display: 'Space Grotesk', 'Inter', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', monospace;
+
+  --radius: 6px;
+  --shadow-sm: 0 1px 2px rgba(15, 32, 39, 0.06);
+  --shadow-md: 0 4px 16px rgba(15, 32, 39, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--paper-100);
+  color: var(--ink-900);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin: 0;
+  color: var(--ink-900);
+}
+
+a { color: inherit; }
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+input, select, button {
+  font-size: 14px;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--ink-900);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.mono { font-family: var(--font-mono); }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.badge--neutral { background: var(--neutral-bg); color: var(--neutral); }
+.badge--warning { background: var(--warning-bg); color: var(--warning); }
+.badge--success { background: var(--success-bg); color: var(--success); }
+.badge--danger  { background: var(--danger-bg); color: var(--danger); }
+
+.btn {
+  border: 1px solid var(--line-strong);
+  background: var(--paper-000);
+  color: var(--ink-900);
+  border-radius: var(--radius);
+  padding: 8px 14px;
+  font-weight: 500;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.btn:hover { border-color: var(--ink-700); }
+.btn--primary {
+  background: var(--ink-800);
+  color: var(--paper-000);
+  border-color: var(--ink-800);
+}
+.btn--primary:hover { background: var(--ink-900); }
+.btn--danger {
+  background: var(--paper-000);
+  color: var(--danger);
+  border-color: var(--danger);
+}
+.btn--danger:hover { background: var(--danger-bg); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.card {
+  background: var(--paper-000);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
